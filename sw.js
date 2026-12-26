@@ -7,6 +7,8 @@ const isaretle = async (c) => { const h = new Headers(c.headers); h.set('x-dukka
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const ic = u.href.startsWith(self.registration.scope) ? u.href.slice(self.registration.scope.length).split('?')[0] : null;
+  if (ic === null || (ic.includes('/') && !ic.startsWith('p/'))) return; // aynı adresteki başka sitelere karışma
   const ad = u.origin + u.pathname;
   e.respondWith((async () => {
     const c = await caches.open(AD);

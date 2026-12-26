@@ -83,8 +83,8 @@
   };
   window.dukkan = {
     olay: (f) => dinleyen.push(f), durum: async () => durumu(), yenile: bak, hazir: () => {},
-    sifirla: async () => { if (window.caches) for (const a of await caches.keys()) await caches.delete(a); location.reload(); },
-    cikisYap: async () => { await sil(); if (window.caches) for (const a of await caches.keys()) await caches.delete(a); location.reload(); },
+    sifirla: async () => { if (window.caches) for (const a of await caches.keys()) if (a.startsWith('dukkan-')) await caches.delete(a); location.reload(); },
+    cikisYap: async () => { await sil(); if (window.caches) for (const a of await caches.keys()) if (a.startsWith('dukkan-')) await caches.delete(a); location.reload(); },
     girisYap: async () => durumu(),
   };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && veri && Date.now() - sonBakis > 45000) bak(); });

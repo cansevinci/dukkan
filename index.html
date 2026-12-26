@@ -2,7 +2,7 @@
 <html lang="tr" data-yazi="-2">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
@@ -20,6 +20,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; }
+html, body, body * { touch-action: pan-x pan-y; }
 body { font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #17705b, #0f5444) fixed; color: #fff; -webkit-text-size-adjust: 100%; }
 #kapi { min-height: 100%; display: grid; place-items: center; padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
 .kutu-g { width: min(24rem, 100%); display: grid; gap: 1.1rem; justify-items: center; }

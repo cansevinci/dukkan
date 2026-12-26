@@ -2,7 +2,7 @@
 const AD = 'dukkan-1';
 const KABUK = ['./', 'giris.js', 'ac.js', 'logo.png', 'manifest.webmanifest', 'ikon-180.png', 'ikon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(AD).then((c) => c.addAll(KABUK)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((a) => Promise.all(a.filter((x) => x !== AD).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((a) => Promise.all(a.filter((x) => x !== AD && x.startsWith('dukkan-')).map((x) => caches.delete(x)))).then(() => self.clients.claim())); });
 const isaretle = async (c) => { const h = new Headers(c.headers); h.set('x-dukkan', 'bellek'); return new Response(await c.blob(), { status: 200, headers: h }); };
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);

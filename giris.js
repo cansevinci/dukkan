@@ -115,16 +115,16 @@
       kadiSon = $('#kadi').value.trim();
       await kilidiAc(kadiSon, $('#sifre').value);
       await uygulamaAc();
-    } catch (h) { formu(h.message === 'YANLIS' ? 'Kullanıcı adı ya da şifre yanlış.' : 'Açılamadı. İnternet bağlantını kontrol edip yeniden dene.'); }
+    } catch (h) { formu(h.message === 'YANLIS' ? 'Kullanıcı Adı Ya Da Şifre Yanlış.' : 'Açılamadı. İnternet Bağlantını Kontrol Edip Yeniden Dene.'); }
   });
   (async () => {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-    if (!window.crypto || !crypto.subtle) { formu('Bu tarayıcı desteklenmiyor. Telefonun yazılımını güncelle.'); return; }
-    try { surum = await surumAl(); } catch (e) { formu('İnternete bağlanılamadı.'); return; }
+    if (!window.crypto || !crypto.subtle) { formu('Bu Tarayıcı Desteklenmiyor. Telefonun Yazılımını Güncelle.'); return; }
+    try { surum = await surumAl(); } catch (e) { formu('İnternete Bağlanılamadı.'); return; }
     const k = await oku('anahtar');
     if (!k || k.no !== surum.kilit) { formu(); return; }
     anahtar = k.a; kadiSon = k.kadi || '';
-    try { await uygulamaAc(); } catch (e) { formu(e.name === 'OperationError' ? '' : 'Bilgiler indirilemedi. İnternet bağlantını kontrol edip yeniden dene.'); }
+    try { await uygulamaAc(); } catch (e) { formu(e.name === 'OperationError' ? '' : 'Bilgiler İndirilemedi. İnternet Bağlantını Kontrol Edip Yeniden Dene.'); }
   })();
 })();
